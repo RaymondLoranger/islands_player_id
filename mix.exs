@@ -1,17 +1,25 @@
-defmodule Islands.PlayerId.MixProject do
+defmodule Islands.PlayerID.MixProject do
   use Mix.Project
 
   def project do
     [
       app: :islands_player_id,
-      version: "0.1.31",
-      elixir: "~> 1.11",
+      version: "0.1.32",
+      elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Player ID",
       source_url: source_url(),
       description: description(),
       package: package(),
-      deps: deps()
+      deps: deps(),
+      docs: docs()
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      extras: ["README.md"]
     ]
   end
 
@@ -20,9 +28,7 @@ defmodule Islands.PlayerId.MixProject do
   end
 
   defp description do
-    """
-    Defines the player ID type for the Game of Islands.
-    """
+    "Defines the player ID type and guard for the Game of Islands."
   end
 
   defp package do
@@ -45,7 +51,7 @@ defmodule Islands.PlayerId.MixProject do
   defp deps do
     [
       {:dialyxir, "~> 1.0", only: :dev, runtime: false},
-      {:ex_doc, "~> 0.22", only: :dev, runtime: false}
+      {:ex_doc, "~> 0.40", only: :dev, runtime: false}
     ]
   end
 end
